@@ -8,7 +8,7 @@
 <meta name="description" content="Projects in numerical weather prediction, climate data, and weather risk by Jenna EunSeo Lee.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f2f6f9; --surface:#ffffff; --ink:#14222e; --muted:#566878; --line:#d3dde5;
@@ -183,6 +183,43 @@ section{scroll-margin-top:56px}
 .slider .dots button[aria-current="true"]{background:var(--accent);border-color:var(--accent)}
 .slider[data-single] .nav,.slider[data-single] .dots{display:none}
 @media (max-width:640px){.slider{--h:280px}.slider .slide figcaption{padding:10px 20px}.slider .bars-stage .bars{padding:12px 20px}.slider .nav{width:34px;height:34px}.slider .prev{left:6px}.slider .next{right:6px}}  
+
+/* ===== Redesign: synoptic-chart / research-journal look ===== */
+:root{--bg:#f6f8fa;--surface:#ffffff;--ink:#0a1a2b;--muted:#53657a;--line:#cfd8e1;--accent:#0b5cad;--accent2:#b4421a;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07131d;--surface:#0d1f2e;--ink:#e6eef5;--muted:#8fa6b8;--line:#1e3446;--accent:#5db3ff;--accent2:#ff9a62}}
+:root[data-theme="dark"]{--bg:#07131d;--surface:#0d1f2e;--ink:#e6eef5;--muted:#8fa6b8;--line:#1e3446;--accent:#5db3ff;--accent2:#ff9a62}
+body{counter-reset:sec}
+main section[id]{counter-increment:sec}
+.proj{counter-reset:fig}
+.fig{counter-increment:fig}
+
+header.top{background:color-mix(in srgb,var(--bg) 92%,transparent)}
+nav a{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+nav a[aria-current="true"]{text-underline-offset:10px}
+
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;opacity:.6;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,transparent 72%);mask-image:linear-gradient(90deg,#000 0,transparent 72%)}
+.hero .kicker{font:500 12.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent2);margin:0 0 20px;max-width:none}
+.hero h1{font-weight:500}
+.hero .where{font-family:var(--mono);font-size:13px}
+
+section>.wrap>h2::before{content:counter(sec,decimal-leading-zero) " /";display:block;font:500 12px var(--mono);letter-spacing:.16em;color:var(--accent2);margin-bottom:10px}
+.stamp,.badge{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+
+.proj{border-radius:3px;border-top:3px solid var(--accent)}
+.proj h3{font-weight:500}
+.tags li{border-radius:2px;font:400 12px var(--mono);padding:2px 9px}
+.fig figcaption{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+.fig figcaption::before{content:"Fig. " counter(fig) " · ";color:var(--accent2);font-weight:500}
+.story dt{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);padding-top:5px}
+.cmp,.bars,.log time{font-family:var(--mono);font-size:13px}
+.cmp thead th{text-transform:uppercase;letter-spacing:.06em;font-size:11.5px}
+.btn{border-radius:2px;font-family:var(--mono);font-size:13px;letter-spacing:.04em}
+.now-card{border-left-color:var(--accent2)}
+footer{font-family:var(--mono);font-size:12px}
   
 </style>
 </head>
@@ -216,6 +253,7 @@ section{scroll-margin-top:56px}
     <circle pathLength="1" style="--i:7;--k:1.90" cx="330" cy="215" r="98"/>
   </svg>
   <div class="wrap">
+    <p class="kicker">43.07°N 89.40°W · Atmospheric &amp; Oceanic Sciences</p>
     <h1>Weather meets data.</h1>
     <p>I build forecast corrections, risk maps, and climate analyses, and I post them here while they are still being worked on.</p>
     <p class="where">M.S. student, Atmospheric &amp; Oceanic Sciences, UW-Madison<br>
