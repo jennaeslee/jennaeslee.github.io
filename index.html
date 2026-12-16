@@ -153,6 +153,14 @@ section{scroll-margin-top:56px}
 .theme-toggle{margin-left:18px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;display:inline-grid;place-items:center;vertical-align:middle}
 .theme-toggle:hover{color:var(--ink);border-color:var(--muted)}
 @media (max-width:640px){.theme-toggle{margin-left:10px;width:30px;height:30px}.brand{font-size:16px}nav{white-space:nowrap}}
+
+.pair.even{grid-template-columns:1fr 1fr}
+.cmp-wrap{padding:16px 28px 6px;overflow-x:auto}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th,.cmp td{padding:7px 12px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+.cmp th:first-child,.cmp td:first-child{text-align:left;padding-left:0}
+.cmp thead th{border-top:0;font-weight:500;color:var(--muted);vertical-align:bottom}
+@media (max-width:720px){.pair.even{grid-template-columns:1fr}.cmp-wrap{padding-left:20px;padding-right:20px}}  
   
 </style>
 </head>
@@ -239,29 +247,53 @@ section{scroll-margin-top:56px}
     </article>
 
     <!-- Project 2 -->
-    <article class="proj">
-      <div class="proj-body">
-        <span class="badge"><i></i>In progress · UW-Madison, AOS 573, Fall 2026</span>
-        <h3>Heating &amp; cooling degree days</h3>
-        <p class="lede">Long-term temperature-driven energy demand across U.S. cities, with an eye on weather-sensitive markets.</p>
-        <ul class="tags"><li>Python</li><li>Pandas</li><li>Climate trends</li><li>Energy risk</li></ul>
-      </div>
-      <figure class="fig">
-        <!-- Replace with a chart image, or embed an interactive chart (Plotly/Altair export) in an <iframe> -->
-        <div class="ph">Add a figure: HDD/CDD trend by city<br>(save as images/degree-days.png)</div>
-        <figcaption>Degree-day trends across U.S. cities.</figcaption>
-      </figure>
-      <details>
-        <summary>Read the write-up</summary>
-        <dl class="story">
-          <dt>Question</dt><dd>How have heating and cooling needs changed over time, and how much do they vary year to year?</dd>
-          <dt>Method</dt><dd>Computed degree days from city temperature records and compared trends and variability. <span class="todo">[Add data source and cities.]</span></dd>
-          <dt>Finding</dt><dd class="todo">[Add your result so far.]</dd>
-          <dt>Next</dt><dd>Connect the patterns to energy-demand risk. <span class="todo">[Add specifics.]</span></dd>
-        </dl>
-      </details>
-      <div class="links"><a href="https://github.com/YOUR-USERNAME/REPO-NAME">Code on GitHub</a></div>
-    </article>
+    <!-- Project 2 -->
+<article class="proj">
+  <div class="proj-body">
+    <span class="badge done"><i></i>Completed · AOS 573 final project</span>
+    <h3>Heating &amp; cooling degree days: from Madison to Honolulu</h3>
+    <p class="lede">How variable, how trending, and how extreme are seasonal heating and cooling demand across 10 U.S. climates, 1970–2025? Madison, where I live now, is set against Honolulu, where I used to live.</p>
+    <ul class="tags"><li>Python</li><li>pandas</li><li>SciPy</li><li>Cartopy</li><li>NOAA GHCN-Daily</li><li>Kendall’s tau</li></ul>
+  </div>
+  <figure class="fig">
+    <a href="images/hddcdd-madison-honolulu.png" target="_blank" rel="noopener"><img src="images/hddcdd-madison-honolulu.png" alt="Two line charts with linear trends: Madison winter HDD declining and Honolulu summer CDD rising, 1970 to 2025" loading="lazy"></a>
+    <figcaption>Madison winter HDD (Nov–Mar) and Honolulu summer CDD (May–Sep) with linear trends. Click to enlarge.</figcaption>
+  </figure>
+  <div class="pair even">
+    <figure class="fig">
+      <a href="images/hddcdd-hdd-map.png" target="_blank" rel="noopener"><img src="images/hddcdd-hdd-map.png" alt="Map of mean winter HDD at 10 U.S. stations with latitude relationship and running-mean anomalies" loading="lazy"></a>
+      <figcaption>Winter HDD: map, latitude, 10-year anomalies. Click to enlarge.</figcaption>
+    </figure>
+    <figure class="fig">
+      <a href="images/hddcdd-cdd-map.png" target="_blank" rel="noopener"><img src="images/hddcdd-cdd-map.png" alt="Map of mean summer CDD at 10 U.S. stations with latitude relationship and running-mean anomalies" loading="lazy"></a>
+      <figcaption>Summer CDD: map, latitude, 10-year anomalies. Click to enlarge.</figcaption>
+    </figure>
+  </div>
+  <div class="cmp-wrap">
+    <table class="cmp">
+      <thead><tr><th></th><th>Madison<br>winter HDD</th><th>Honolulu<br>summer CDD</th></tr></thead>
+      <tbody>
+        <tr><td>Mean season (°F-days)</td><td>5,712</td><td>2,369</td></tr>
+        <tr><td>Std. deviation</td><td>500</td><td>143</td></tr>
+        <tr><td>CV</td><td>8.8%</td><td>6.0%</td></tr>
+        <tr><td>30-year trend</td><td>−401 (−7.0%)</td><td>+113 (+4.8%)</td></tr>
+        <tr><td>Trend ÷ std. deviation</td><td>−0.80</td><td>+0.79</td></tr>
+        <tr><td>1-in-10 season above mean</td><td>+596</td><td>+171</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <details>
+    <summary>Read the write-up</summary>
+    <dl class="story">
+      <dt>Question</dt><dd>How large is the year-to-year variability of seasonal HDD and CDD? How big is the long-term trend compared with that variability? How far do 1-in-10 seasons depart from a typical one, in absolute and in relative terms?</dd>
+      <dt>Method</dt><dd>Daily TMAX and TMIN from NOAA GHCN-Daily at 10 stations, converted to daily mean °F. HDD and CDD use a 65°F base, summed over the CME contract seasons: Nov–Mar for winter HDD (1970–2024) and May–Sep for summer CDD (1970–2025). Variability is the standard deviation and coefficient of variation. Trends use linear regression and Kendall’s tau, and the 30-year change is compared with the standard deviation. Extremes use the 90th percentile. Honolulu is left out of the HDD analyses because its mean is about 0.1 °F-days.</dd>
+      <dt>Finding</dt><dd>Winter HDD fell at all 9 stations and summer CDD rose at all 10, significant at the 5% level at 8 of 9 and 9 of 10. Relative and absolute measures disagree: CV is largest where the mean is small (Phoenix 24% for HDD, Seattle 42% for CDD), while standard deviation is largest where it is large (Minneapolis for HDD). The cooling trend stands out more against variability: 5 of 10 stations have a 30-year CDD change larger than one standard deviation, versus 2 of 9 for HDD. Madison and Honolulu have nearly the same trend-to-variability ratio, but a 1-in-10 season departs from the mean by 596 °F-days in Madison and only 171 in Honolulu.</dd>
+      <dt>Implication</dt><dd>A mean over the full period overstates today’s expected HDD and understates CDD, so weather-risk pricing should detrend the data or use recent years.</dd>
+      <dt>Limits</dt><dd>Each city is one station, mostly airports. The 90th percentile rests on only 5 or 6 seasons. About twenty trend tests were run without a multiple-comparison correction, and trends are assumed linear with causes not analyzed.</dd>
+    </dl>
+  </details>
+  <div class="links"><a href="files/HDD_CDD_Analysis.ipynb">Notebook (.ipynb)</a></div>
+</article>
 
     <!-- Project 3 -->
     <article class="proj">
