@@ -270,7 +270,59 @@ footer{font-family:var(--mono);font-size:12px}
   <div class="wrap">
     <h2>Projects</h2>
     <p class="sub">Each project opens into a short write-up: the question, the method, what I found, and what is next.</p>
-
+<!-- Project: Load forecasting (AOS 401) -->
+<article class="proj">
+  <div class="proj-body">
+    <span class="badge done"><i></i>Completed · UW–Madison AOS 401, Fall 2026</span>
+    <h3>Predicting daily electricity demand from weather</h3>
+    <p class="lede">Can Madison weather and calendar data predict the daily peak load and total demand of the MISO grid? Linear regression, random forest and a neural network, tested on a full year none of the models saw.</p>
+    <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Random forest</li><li>MLP</li><li>Time-series CV</li><li>EIA API</li></ul>
+  </div>
+  <div class="slider" data-slider>
+    <div class="track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Project figures">
+      <figure class="fig slide">
+        <a href="images/loadfc-eda.png" target="_blank" rel="noopener"><img src="images/loadfc-eda.png" alt="Scatter plot of daily peak load against daily mean temperature, U-shaped, and a time series of daily peak load 2019 to 2023" loading="lazy"></a>
+        <figcaption>Peak load is U-shaped in temperature: high in the cold and in the heat. Click to enlarge.</figcaption>
+      </figure>
+      <figure class="fig slide">
+        <a href="images/loadfc-test-year.png" target="_blank" rel="noopener"><img src="images/loadfc-test-year.png" alt="Observed and predicted next-day peak load for the 2023 test year with a scatter of predicted against observed" loading="lazy"></a>
+        <figcaption>Next-day peak load, 2023 test year: observed, linear model and random forest. Click to enlarge.</figcaption>
+      </figure>
+      <figure class="fig slide">
+        <a href="images/loadfc-partial-dependence.png" target="_blank" rel="noopener"><img src="images/loadfc-partial-dependence.png" alt="Partial dependence plots of predicted peak load on maximum temperature, minimum temperature and solar radiation" loading="lazy"></a>
+        <figcaption>Random forest partial dependence on tmax, tmin and solar radiation. Click to enlarge.</figcaption>
+      </figure>
+      <figure class="fig slide">
+        <a href="images/loadfc-permutation.png" target="_blank" rel="noopener"><img src="images/loadfc-permutation.png" alt="Permutation importance of random forest features on the test set, dominated by today's peak load" loading="lazy"></a>
+        <figcaption>Permutation importance for the next-day model: today’s peak load dominates. Click to enlarge.</figcaption>
+      </figure>
+    </div>
+    <button class="nav prev" type="button" aria-label="Previous figure"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <button class="nav next" type="button" aria-label="Next figure"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <div class="dots"></div>
+  </div>
+  <div class="cmp-wrap">
+    <table class="cmp">
+      <thead><tr><th>2023 test, RMSE in MW (R²)</th><th>Same-day peak</th><th>Next-day peak</th></tr></thead>
+      <tbody>
+        <tr><td>Linear regression</td><td>4,042 (0.89)</td><td>4,007 (0.89)</td></tr>
+        <tr><td>Random forest</td><td>3,138 (0.93)</td><td>4,049 (0.89)</td></tr>
+        <tr><td>Neural network (MLP)</td><td>2,687 (0.95)</td><td>3,990 (0.89)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <details>
+    <summary>Read the write-up</summary>
+    <dl class="story">
+      <dt>Question</dt><dd>Can weather and calendar variables predict daily peak load and total demand, for the same day and for the next day? Do non-linear models beat a linear baseline?</dd>
+      <dt>Method</dt><dd>Hourly demand for the MISO grid from the EIA, Madison airport (KMSN) weather, and NASA POWER solar radiation, turned into daily values for 2019–2023. Days with too few observations were dropped. Features were temperature, humidity, dewpoint, solar radiation, weekend, holiday, month, and the previous day’s load and temperature. Next-day targets also use today’s load. The split was chronological: train 2019–2021, validation 2022, test 2023, used once. Hyper-parameters were tuned with grid search and expanding-window time-series cross-validation, and the final models were refit on 2019–2022.</dd>
+      <dt>Finding</dt><dd>For same-day peak load, the neural network cut RMSE by 34% relative to the linear baseline (2,687 vs. 4,042 MW; R² 0.95 vs. 0.89). Peak load is U-shaped in temperature, which a linear model cannot represent. For next-day prediction no model beat the baseline, because tomorrow’s peak is explained mostly by today’s peak and weather adds little. In the random forest next-day model, errors were largest in summer (RMSE about 5,760 MW, against about 2,810 MW in fall).</dd>
+      <dt>Limits</dt><dd>Load covers the whole MISO region but weather comes from a single station in Madison. The weather inputs are observations, not forecasts, so real forecast error is not included. The test set is one year.</dd>
+    </dl>
+  </details>
+  <div class="links"><a href="files/aos401/04_colab_reproduce.ipynb">Reproduce notebook</a><a href="files/aos401/03_evaluate_explain.ipynb">Evaluation notebook</a></div>
+</article>
+    
     <!-- Project 1 -->
     <article class="proj">
       <div class="proj-body">
